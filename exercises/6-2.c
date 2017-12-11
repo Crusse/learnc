@@ -1,3 +1,6 @@
+// Implements 6-2, but doesn't handle typedefs, struct vars or function
+// parameters.
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -203,7 +206,7 @@ int is_type_qualifier( char *token ) {
     "volatile",
   };
 
-  for ( int i = 0; i < sizeof strs / ( sizeof *strs ); ++i ) {
+  for ( size_t i = 0; i < sizeof strs / ( sizeof *strs ); ++i ) {
     if ( strcmp( strs[ i ], token ) == 0 )
       return 1;
   }
@@ -226,7 +229,7 @@ int is_type_specifier( char *token ) {
     "unsigned",
   };
 
-  for ( int i = 0; i < sizeof strs / ( sizeof *strs ); ++i ) {
+  for ( size_t i = 0; i < sizeof strs / ( sizeof *strs ); ++i ) {
     if ( strcmp( strs[ i ], token ) == 0 )
       return 1;
   }
@@ -244,7 +247,7 @@ int is_storage_class_specifier( char *token ) {
     "extern",
   };
 
-  for ( int i = 0; i < sizeof strs / ( sizeof *strs ); ++i ) {
+  for ( size_t i = 0; i < sizeof strs / ( sizeof *strs ); ++i ) {
     if ( strcmp( strs[ i ], token ) == 0 )
       return 1;
   }
@@ -448,6 +451,9 @@ void populate_tree() {
 }
 
 int main( int argc, char *argv[] ) {
+  // Prevent GCC warnings
+  (void) argc;
+  (void) argv;
 
   int keyLength = DEFAULT_GROUP_KEY_LENGTH; 
 
